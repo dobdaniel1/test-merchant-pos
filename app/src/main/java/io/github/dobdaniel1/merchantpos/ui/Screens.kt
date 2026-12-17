@@ -173,11 +173,14 @@ private fun Keypad(onKey: (String) -> Unit, bottomLeft: String = "00") {
                     }
                     FilledTonalButton(
                         onClick = { onKey(key) },
-                        modifier = Modifier.weight(1f).height(56.dp).testTag("key_$key").let {
-                            if (key == "back") it.semantics { contentDescription = "Delete" } else it
-                        },
+                        modifier = Modifier.weight(1f).height(56.dp).testTag("key_$key"),
                     ) {
-                        Text(if (key == "back") "⌫" else key, fontSize = 22.sp)
+                        if (key == "back") {
+                            // On the label: set on the button, the description was dropped and only "⌫" was read out.
+                            Text("⌫", Modifier.semantics { contentDescription = "Delete" }, fontSize = 22.sp)
+                        } else {
+                            Text(key, fontSize = 22.sp)
+                        }
                     }
                 }
             }

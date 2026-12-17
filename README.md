@@ -71,7 +71,7 @@ The switch declines purchases by the last two digits of the amount: `.05` do not
 
 ## Found while building
 
-Each was reproduced first, then fixed. A unit test guards each one except the keyboard, which was checked on the emulator (the system keyboard stays closed on the card screen).
+Each was reproduced first, then fixed. Unit tests guard the logic; the keyboard and the delete key's description are checked on the emulator by [test-merchant-pos-appium](https://github.com/dobdaniel1/test-merchant-pos-appium).
 
 | Finding | Fix |
 |---|---|
@@ -82,6 +82,7 @@ Each was reproduced first, then fixed. A unit test guards each one except the ke
 | Entering a card number lagged on the emulator. The app took 16 typed digits in 0.2 seconds; the delay was the system keyboard, which runs in its own process and dropped frames | The card screen has its own keypad and keeps the system keyboard closed |
 | History showed only the latest 50 transactions. Paging by offset would repeat a row whenever a sale arrives between two pages, and a Compose list keyed by id crashes on a repeated key | The switch gained cursor paging (`before`); the app loads pages of 20 as the list scrolls |
 | Void was offered on a sale whose batch was already settled, and the switch refused it (409) | The app reads `batch_id` and offers void only before settlement |
+| The delete key's "Delete" description, set on the button, never reached accessibility tools: they saw only "⌫". Found by the Appium suite | The description is set on the key's label |
 
 ## Layout
 
